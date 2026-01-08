@@ -1,0 +1,120 @@
+<html>
+<head>
+<title>RoyalBrothersSteps.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+RoyalBrothersSteps.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">steps</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">microsoft</span><span class="s2">.</span><span class="s1">playwright</span><span class="s2">.*;</span>
+<span class="s0">import </span><span class="s1">io</span><span class="s2">.</span><span class="s1">cucumber</span><span class="s2">.</span><span class="s1">java</span><span class="s2">.</span><span class="s1">After</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">io</span><span class="s2">.</span><span class="s1">cucumber</span><span class="s2">.</span><span class="s1">java</span><span class="s2">.</span><span class="s1">Before</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">io</span><span class="s2">.</span><span class="s1">cucumber</span><span class="s2">.</span><span class="s1">java</span><span class="s2">.</span><span class="s1">en</span><span class="s2">.*;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">junit</span><span class="s2">.</span><span class="s1">Assert</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">RoyalBrothersSteps </span><span class="s2">{</span>
+
+    <span class="s1">Playwright playwright</span><span class="s2">;</span>
+    <span class="s1">Browser browser</span><span class="s2">;</span>
+    <span class="s1">Page page</span><span class="s2">;</span>
+
+    <span class="s1">@Before</span>
+    <span class="s0">public void </span><span class="s1">setup</span><span class="s2">() {</span>
+        <span class="s1">playwright </span><span class="s2">= </span><span class="s1">Playwright</span><span class="s2">.</span><span class="s1">create</span><span class="s2">();</span>
+        <span class="s1">browser </span><span class="s2">= </span><span class="s1">playwright</span><span class="s2">.</span><span class="s1">chromium</span><span class="s2">().</span><span class="s1">launch</span><span class="s2">(</span>
+                <span class="s0">new </span><span class="s1">BrowserType</span><span class="s2">.</span><span class="s1">LaunchOptions</span><span class="s2">().</span><span class="s1">setHeadless</span><span class="s2">(</span><span class="s0">false</span><span class="s2">)</span>
+        <span class="s2">);</span>
+        <span class="s1">page </span><span class="s2">= </span><span class="s1">browser</span><span class="s2">.</span><span class="s1">newPage</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Given</span><span class="s2">(</span><span class="s3">&quot;user opens Royal Brothers website&quot;</span><span class="s2">)</span>
+    <span class="s0">public void </span><span class="s1">openWebsite</span><span class="s2">() {</span>
+        <span class="s1">page</span><span class="s2">.</span><span class="s1">navigate</span><span class="s2">(</span><span class="s3">&quot;https://www.royalbrothers.com/&quot;</span><span class="s2">);</span>
+        <span class="s1">Assert</span><span class="s2">.</span><span class="s1">assertTrue</span><span class="s2">(</span><span class="s1">page</span><span class="s2">.</span><span class="s1">title</span><span class="s2">().</span><span class="s1">contains</span><span class="s2">(</span><span class="s3">&quot;Royal Brothers&quot;</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@When</span><span class="s2">(</span><span class="s3">&quot;user selects city {string}&quot;</span><span class="s2">)</span>
+    <span class="s0">public void </span><span class="s1">selectCity</span><span class="s2">(</span><span class="s1">String city</span><span class="s2">) {</span>
+        <span class="s1">page</span><span class="s2">.</span><span class="s1">click</span><span class="s2">(</span><span class="s3">&quot;text=Select City&quot;</span><span class="s2">);</span>
+        <span class="s1">page</span><span class="s2">.</span><span class="s1">fill</span><span class="s2">(</span><span class="s3">&quot;input[placeholder='Search city']&quot;</span><span class="s2">, </span><span class="s1">city</span><span class="s2">);</span>
+        <span class="s1">page</span><span class="s2">.</span><span class="s1">click</span><span class="s2">(</span><span class="s3">&quot;text=&quot; </span><span class="s2">+ </span><span class="s1">city</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@And</span><span class="s2">(</span><span class="s3">&quot;user selects pickup {string} {string}&quot;</span><span class="s2">)</span>
+    <span class="s0">public void </span><span class="s1">selectPickup</span><span class="s2">(</span><span class="s1">String date</span><span class="s2">, </span><span class="s1">String time</span><span class="s2">) {</span>
+        <span class="s1">page</span><span class="s2">.</span><span class="s1">click</span><span class="s2">(</span><span class="s3">&quot;text=Pickup Date&quot;</span><span class="s2">);</span>
+        <span class="s1">page</span><span class="s2">.</span><span class="s1">click</span><span class="s2">(</span><span class="s3">&quot;text=&quot; </span><span class="s2">+ </span><span class="s1">date</span><span class="s2">);</span>
+        <span class="s1">page</span><span class="s2">.</span><span class="s1">click</span><span class="s2">(</span><span class="s3">&quot;text=&quot; </span><span class="s2">+ </span><span class="s1">time</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@And</span><span class="s2">(</span><span class="s3">&quot;user selects drop {string} {string}&quot;</span><span class="s2">)</span>
+    <span class="s0">public void </span><span class="s1">selectDrop</span><span class="s2">(</span><span class="s1">String date</span><span class="s2">, </span><span class="s1">String time</span><span class="s2">) {</span>
+        <span class="s1">page</span><span class="s2">.</span><span class="s1">click</span><span class="s2">(</span><span class="s3">&quot;text=Drop Date&quot;</span><span class="s2">);</span>
+        <span class="s1">page</span><span class="s2">.</span><span class="s1">click</span><span class="s2">(</span><span class="s3">&quot;text=&quot; </span><span class="s2">+ </span><span class="s1">date</span><span class="s2">);</span>
+        <span class="s1">page</span><span class="s2">.</span><span class="s1">click</span><span class="s2">(</span><span class="s3">&quot;text=&quot; </span><span class="s2">+ </span><span class="s1">time</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@And</span><span class="s2">(</span><span class="s3">&quot;user clicks on search&quot;</span><span class="s2">)</span>
+    <span class="s0">public void </span><span class="s1">clickSearch</span><span class="s2">() {</span>
+        <span class="s1">page</span><span class="s2">.</span><span class="s1">click</span><span class="s2">(</span><span class="s3">&quot;button:has-text('Search')&quot;</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Then</span><span class="s2">(</span><span class="s3">&quot;selected date and time should be visible&quot;</span><span class="s2">)</span>
+    <span class="s0">public void </span><span class="s1">validateDateAndTime</span><span class="s2">() {</span>
+        <span class="s1">Assert</span><span class="s2">.</span><span class="s1">assertTrue</span><span class="s2">(</span><span class="s1">page</span><span class="s2">.</span><span class="s1">locator</span><span class="s2">(</span><span class="s3">&quot;text=Pickup&quot;</span><span class="s2">).</span><span class="s1">isVisible</span><span class="s2">());</span>
+        <span class="s1">Assert</span><span class="s2">.</span><span class="s1">assertTrue</span><span class="s2">(</span><span class="s1">page</span><span class="s2">.</span><span class="s1">locator</span><span class="s2">(</span><span class="s3">&quot;text=Dropoff&quot;</span><span class="s2">).</span><span class="s1">isVisible</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@And</span><span class="s2">(</span><span class="s3">&quot;user applies location filter {string}&quot;</span><span class="s2">)</span>
+    <span class="s0">public void </span><span class="s1">applyLocationFilter</span><span class="s2">(</span><span class="s1">String location</span><span class="s2">) {</span>
+        <span class="s1">page</span><span class="s2">.</span><span class="s1">click</span><span class="s2">(</span><span class="s3">&quot;text=Location&quot;</span><span class="s2">);</span>
+        <span class="s1">page</span><span class="s2">.</span><span class="s1">click</span><span class="s2">(</span><span class="s3">&quot;text=&quot; </span><span class="s2">+ </span><span class="s1">location</span><span class="s2">);</span>
+
+        <span class="s1">Assert</span><span class="s2">.</span><span class="s1">assertTrue</span><span class="s2">(</span>
+                <span class="s1">page</span><span class="s2">.</span><span class="s1">locator</span><span class="s2">(</span><span class="s3">&quot;text=&quot; </span><span class="s2">+ </span><span class="s1">location</span><span class="s2">).</span><span class="s1">isVisible</span><span class="s2">()</span>
+        <span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Then</span><span class="s2">(</span><span class="s3">&quot;user collects and prints bike details&quot;</span><span class="s2">)</span>
+    <span class="s0">public void </span><span class="s1">collectBikeDetails</span><span class="s2">() {</span>
+
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">ElementHandle</span><span class="s2">&gt; </span><span class="s1">bikes </span><span class="s2">= </span><span class="s1">page</span><span class="s2">.</span><span class="s1">querySelectorAll</span><span class="s2">(</span><span class="s3">&quot;.bike-card&quot;</span><span class="s2">);</span>
+
+        <span class="s0">for </span><span class="s2">(</span><span class="s1">ElementHandle bike </span><span class="s2">: </span><span class="s1">bikes</span><span class="s2">) {</span>
+            <span class="s1">String model </span><span class="s2">=</span>
+                    <span class="s1">bike</span><span class="s2">.</span><span class="s1">querySelector</span><span class="s2">(</span><span class="s3">&quot;.bike-name&quot;</span><span class="s2">).</span><span class="s1">innerText</span><span class="s2">();</span>
+            <span class="s1">String availableAt </span><span class="s2">=</span>
+                    <span class="s1">bike</span><span class="s2">.</span><span class="s1">querySelector</span><span class="s2">(</span><span class="s3">&quot;.bike-location&quot;</span><span class="s2">).</span><span class="s1">innerText</span><span class="s2">();</span>
+
+            <span class="s1">Assert</span><span class="s2">.</span><span class="s1">assertFalse</span><span class="s2">(</span><span class="s1">model</span><span class="s2">.</span><span class="s1">isEmpty</span><span class="s2">());</span>
+            <span class="s1">Assert</span><span class="s2">.</span><span class="s1">assertFalse</span><span class="s2">(</span><span class="s1">availableAt</span><span class="s2">.</span><span class="s1">isEmpty</span><span class="s2">());</span>
+
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span>
+                    <span class="s3">&quot;Bike Model: &quot; </span><span class="s2">+ </span><span class="s1">model </span><span class="s2">+</span>
+                            <span class="s3">&quot; | Available At: &quot; </span><span class="s2">+ </span><span class="s1">availableAt</span>
+            <span class="s2">);</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@After</span>
+    <span class="s0">public void </span><span class="s1">tearDown</span><span class="s2">() {</span>
+        <span class="s1">browser</span><span class="s2">.</span><span class="s1">close</span><span class="s2">();</span>
+        <span class="s1">playwright</span><span class="s2">.</span><span class="s1">close</span><span class="s2">();</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>
